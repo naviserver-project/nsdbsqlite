@@ -1481,7 +1481,7 @@ DbError(Ns_DbHandle *handle, const char *operation)
 {
     const char *message = sqlite3_errmsg(((Connection *)handle->connection)->db);
 
-    Ns_Log(Error, "nsdbsqlite: %s: %s", operation, message);
+    Ns_Log(Error, "nsdbsqlite(%s): %s: %s", handle->poolname, operation, message);
     Ns_DbSetException(handle, "NSDB", message);
 }
 
@@ -1514,7 +1514,8 @@ DbOpen(Ns_DbHandle *handle)
     if (rc != SQLITE_OK) {
         const char *message = db != NULL ? sqlite3_errmsg(db) : sqlite3_errstr(rc);
 
-        Ns_Log(Error, "nsdbsqlite: couldn't open '%s': %s", handle->datasource, message);
+        Ns_Log(Error, "nsdbsqlite(%s): couldn't open '%s': %s",
+               handle->poolname, handle->datasource, message);
         Ns_DbSetException(handle, "NSDB", message);
         if (db != NULL) {
             sqlite3_close(db);
