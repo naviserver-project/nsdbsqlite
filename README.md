@@ -1,12 +1,6 @@
 # SQLite Database Driver for NaviServer
 
-**Release:** 0.9  
-**Author:** [Vlad Seryakov](mailto:vlad@crystalballinc.com)
-
-This is a NaviServer module providing a database driver for accessing [SQLite](http://www.sqlite.org) databases.
-
-The driver is based on **nssqlite3** from AOLserver 4.5 by  
-[Dossy Shiobara](mailto:dossy@panoptic.com)
+**Release:** 1.0
 
 ---
 
@@ -608,3 +602,13 @@ Callback registration is conditional on `NS_DB_STATS_ABI`. Compiling against
 older core headers retains the legacy command without requiring a new core
 symbol. Older drivers on the new core report `supported false`. The no-handle
 `ns_db stats` pool statistics are unchanged.
+
+## Authors
+
+This is a NaviServer module providing a database driver for accessing [SQLite](http://www.sqlite.org) databases.
+
+The driver is based on **nssqlite3** from AOLserver 4.5 by\
+[Dossy Shiobara](mailto:dossy@panoptic.com)
+
+- **Vlad Seryakov** — <vlad@crystalballinc.com>
+- **Gustaf Neumann** — <neumann@wu-wien.ac.at>

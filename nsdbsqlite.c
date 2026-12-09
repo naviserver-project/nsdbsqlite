@@ -25,7 +25,7 @@
 #include <limits.h>
 #include <math.h>
 
-#define DRIVER_VERSION "0.9"
+#define DRIVER_VERSION "1.0"
 
 /* String literals only; concatenation prevents accidental pointer arguments. */
 #define NEW_LITERAL_OBJ(literal) Tcl_NewStringObj("" literal, sizeof("" literal) - 1)
